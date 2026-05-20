@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SarkariExam Guide – Government Exam Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --saffron-light: #FFF0E5;
+    --saffron-dark: #C45000;
+    --navy: #0A1F5C;
+    --navy-light: #E8ECFA;
+    --green: #138808;
+    --green-light: #E6F4E4;
+    --sky: #1A7DC4;
+    --sky-light: #E3F2FD;
+    --white: #FFFFFF;
+    --bg: #F5F7FB;
+    --card: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --shadow: 0 4px 20px rgba(10,31,92,0.08);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1A3A8F 100%);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(10,31,92,0.2);
+  }
+
+  .tricolor-bar { height: 5px; background: linear-gradient(to right, #FF9933 33.33%, white 33.33% 66.66%, #138808 66.66%); }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--saffron), #FFD600);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .logo-text h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+  }
+
+  .logo-text p {
+    font-size: 11px;
+    color: #A8BEEE;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .header-search {
+    flex: 1;
+    max-width: 400px;
+    position: relative;
+  }
+
+  .header-search input {
+    width: 100%;
+    padding: 10px 44px 10px 16px;
+    border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 14px;
+    outline: none;
+    font-family: 'Noto Sans', sans-serif;
+    transition: all 0.3s;
+  }
+
+  .header-search input::placeholder { color: rgba(255,255,255,0.5); }
+  .header-search input:focus { border-color: var(--saffron); background: rgba(255,255,255,0.15); }
+
+  .search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .ai-btn {
+    background: linear-gradient(135deg, var(--saffron), #FF9500);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-family: 'Baloo 2', cursive;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(255,107,0,0.4);
+  }
+
+  .ai-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255,107,0,0.5); }
+
+  /* NAV */
+  .nav-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+  }
+
+  .nav-btn {
+    padding: 12px 18px;
+    border: none;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    font-family: 'Noto Sans', sans-serif;
+  }
+
+  .nav-btn:hover { color: var(--navy); }
+  .nav-btn.active { color: var(--saffron); border-bottom-color: var(--saffron); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1A3A8F 60%, #0A2B6E 100%);
+    padding: 60px 24px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(19,136,8,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(26px, 5vw, 48px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h2 span { color: #FFD600; }
+
+  .hero p {
+    font-size: clamp(14px, 2vw, 18px);
+    color: #A8BEEE;
+    max-width: 600px;
+    margin: 0 auto 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-sm);
+    padding: 16px 24px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .hero-stat .num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 30px;
+    font-weight: 800;
+    color: #FFD600;
+    line-height: 1;
+  }
+
+  .hero-stat .lbl {
+    font-size: 12px;
+    color: #A8BEEE;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 100px;
+  }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title span { font-size: 24px; }
+
+  /* FILTER TABS */
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .filter-tab {
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 2px solid var(--border);
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Noto Sans', sans-serif;
+    color: var(--muted);
+  }
+
+  .filter-tab:hover { border-color: var(--saffron); color: var(--saffron); }
+  .filter-tab.active { background: var(--saffron); border-color: var(--saffron); color: white; }
+
+  /* EXAM CARDS */
+  .exams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .exam-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+
+  .exam-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(10,31,92,0.14); }
+
+  .exam-card-header {
+    padding: 18px 20px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .exam-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .exam-info h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .exam-info .org {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .exam-card-body { padding: 0 20px 14px; }
+
+  .exam-dates {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .date-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding: 3px 0;
+  }
+
+  .date-label { color: var(--muted); font-weight: 500; }
+
+  .date-value {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .date-value.urgent { color: var(--saffron); }
+  .date-value.soon { color: var(--sky); }
+
+  .exam-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .tag {
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .tag-blue { background: var(--sky-light); color: var(--sky); }
+  .tag-green { background: var(--green-light); color: var(--green); }
+  .tag-orange { background: var(--saffron-light); color: var(--saffron-dark); }
+  .tag-navy { background: var(--navy-light); color: var(--navy); }
+
+  .exam-footer {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 18px;
+  }
+
+  .btn-apply {
+    flex: 1;
+    padding: 10px 0;
+    background: linear-gradient(135deg, var(--saffron), #FF8C00);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Sans', sans-serif;
+    transition: opacity 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-apply:hover { opacity: 0.85; }
+
+  .btn-info {
+    padding: 10px 14px;
+    background: var(--navy-light);
+    color: var(--navy);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Noto Sans', sans-serif;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-info:hover { background: #D0D9F5; }
+
+  .badge-new {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: #FF3B30;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  /* QUICK LINKS */
+  .quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .quick-link-card {
+    background: white;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: all 0.25s;
+    text-align: center;
+  }
+
+  .quick-link-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--saffron);
+  }
+
+  .ql-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+
+  .quick-link-card h4 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .quick-link-card p {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* IMPORTANT DATES */
+  .dates-table-wrap {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+
+  .dates-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .dates-table-wrap thead {
+    background: linear-gradient(135deg, var(--navy), #1A3A8F);
+    color: white;
+  }
+
+  .dates-table-wrap th {
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+  }
+
+  .dates-table-wrap td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .dates-table-wrap tr:last-child td { border-bottom: none; }
+  .dates-table-wrap tr:hover td { background: var(--bg); }
+
+  .status-pill {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .status-open { background: var(--green-light); color: var(--green); }
+  .status-soon { background: #FFF3E0; color: #E65100; }
+  .status-upcoming { background: var(--sky-light); color: var(--sky); }
+  .status-admit { background: #F3E5F5; color: #7B1FA2; }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .tip-card {
+    background: white;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 20px;
+  }
+
+  .tip-icon { font-size: 32px; margin-bottom: 10px; }
+  .tip-card h4 { font-family: 'Baloo 2', cursive; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .tip-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* AI CHATBOT */
+  .chatbot-toggle {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--saffron), #FF8C00);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 8px 24px rgba(255,107,0,0.45);
+    z-index: 200;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .chatbot-toggle:hover { animation: none; transform: scale(1.1); box-shadow: 0 12px 32px rgba(255,107,0,0.55); }
+
+  .chat-badge {
+    position: absolute;
+    top: 0; right: 0;
+    width: 20px; height: 20px;
+    background: #FF3B30;
+    border-radius: 50%;
+    border: 2px solid white;
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chatbot-window {
+    position: fixed;
+    bottom: 108px;
+    right: 28px;
+    width: min(380px, calc(100vw - 40px));
+    height: 540px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(10,31,92,0.2);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    transform-origin: bottom right;
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), opacity 0.25s;
+    transform: scale(0.7);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chatbot-window.open {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, var(--navy), #1A3A8F);
+    padding: 16px 18px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chat-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--saffron), #FFD600);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .chat-header-info h3 { font-family: 'Baloo 2', cursive; font-size: 16px; font-weight: 700; line-height: 1; }
+  .chat-header-info p { font-size: 11px; color: #A8BEEE; margin-top: 2px; }
+
+  .online-dot {
+    width: 8px; height: 8px;
+    background: #34C759;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(52,199,89,0.3);
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .chat-close {
+    margin-left: auto;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .chat-close:hover { background: rgba(255,255,255,0.2); }
+
+  .chat-quick-btns {
+    padding: 10px 14px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .qbtn {
+    padding: 5px 12px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Noto Sans', sans-serif;
+    white-space: nowrap;
+  }
+
+  .qbtn:hover { background: var(--saffron); border-color: var(--saffron); color: white; }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+  }
+
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  .msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    animation: msgIn 0.25s ease;
+  }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.bot {
+    background: var(--navy-light);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+  }
+
+  .msg.user {
+    background: linear-gradient(135deg, var(--saffron), #FF8C00);
+    color: white;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+  }
+
+  .msg a { color: var(--sky); font-weight: 600; }
+  .msg.user a { color: #FFE082; }
+
+  .typing-indicator {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--navy-light);
+    border-radius: 18px;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    animation: msgIn 0.25s ease;
+  }
+
+  .typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: var(--navy);
+    border-radius: 50%;
+    animation: typingDot 1.2s infinite;
+    opacity: 0.4;
+  }
+
+  .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingDot {
+    0%,100%{ opacity: 0.4; transform: translateY(0); }
+    50%{ opacity: 1; transform: translateY(-4px); }
+  }
+
+  .chat-input-area {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    background: white;
+  }
+
+  .chat-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    font-size: 13px;
+    outline: none;
+    font-family: 'Noto Sans', sans-serif;
+    transition: border-color 0.2s;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  .chat-input:focus { border-color: var(--saffron); background: white; }
+
+  .chat-send {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--saffron), #FF8C00);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .chat-send:hover { transform: scale(1.1); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: #A8BEEE;
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+  }
+
+  footer a { color: #FFD600; text-decoration: none; }
+
+  /* HIDDEN SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ALERT BANNER */
+  .alert-banner {
+    background: linear-gradient(135deg, var(--saffron), #FF8C00);
+    color: white;
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .marquee-text { overflow: hidden; white-space: nowrap; flex: 1; }
+  .marquee-inner { display: inline-block; animation: marquee 25s linear infinite; }
+  @keyframes marquee { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header-search { display: none; }
+    .hero { padding: 40px 16px; }
+    .hero-stats { gap: 12px; }
+    .hero-stat { padding: 12px 16px; }
+    main { padding: 20px 16px 100px; }
+    .exams-grid { grid-template-columns: 1fr; }
+    .quick-links-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="tricolor-bar"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="showSection('home')">
+      <div class="logo-icon">🏛️</div>
+      <div class="logo-text">
+        <h1>SarkariExam Guide</h1>
+        <p>INDIA'S TRUSTED EXAM PORTAL</p>
+      </div>
+    </a>
+    <div class="header-search">
+      <input type="text" placeholder="Search exams, jobs, admit cards..." id="searchInput" oninput="filterExams(this.value)">
+      <span class="search-icon">🔍</span>
+    </div>
+    <button class="ai-btn" onclick="openChat()">🤖 Ask AI Helper</button>
+  </div>
+</header>
+
+<div class="alert-banner">
+  📢 &nbsp;
+  <div class="marquee-text">
+    <span class="marquee-inner">
+      🔴 UPSC Civil Services 2026 Notification OUT | IBPS PO 2026 Apply Now | SSC CGL 2026 Last Date: 30 June |
+      Railway RRB NTPC 2026 Application Open | NDA 2026 Admit Card Released | CUET UG 2026 Registration Ends 31 May
+    </span>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('home', this)">🏠 Home</button>
+    <button class="nav-btn" onclick="showSection('exams', this)">📋 All Exams</button>
+    <button class="nav-btn" onclick="showSection('dates', this)">📅 Key Dates</button>
+    <button class="nav-btn" onclick="showSection('govlinks', this)">🔗 Gov Sites</button>
+    <button class="nav-btn" onclick="showSection('results', this)">🏆 Results</button>
+    <button class="nav-btn" onclick="showSection('tips', this)">💡 Preparation Tips</button>
+  </div>
+</nav>
+
+<!-- HOME SECTION -->
+<div id="sec-home" class="section active">
+  <div class="hero">
+    <h2>Your Gateway to <span>Sarkari Naukri</span> 🇮🇳</h2>
+    <p>One place for all government exam schedules, admit cards, results, and official links. Easy for everyone!</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">50+</div><div class="lbl">Active Exams</div></div>
+      <div class="hero-stat"><div class="num">2Cr+</div><div class="lbl">Aspirants Helped</div></div>
+      <div class="hero-stat"><div class="num">100%</div><div class="lbl">Official Links</div></div>
+      <div class="hero-stat"><div class="num">24/7</div><div class="lbl">AI Support</div></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- FEATURED exams -->
+    <div class="section-title"><span>🔥</span> Upcoming Exams – Apply Now!</div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterCategory('all', this)">All Exams</button>
+      <button class="filter-tab" onclick="filterCategory('banking', this)">🏦 Banking</button>
+      <button class="filter-tab" onclick="filterCategory('railway', this)">🚂 Railway</button>
+      <button class="filter-tab" onclick="filterCategory('upsc', this)">🎖️ UPSC</button>
+      <button class="filter-tab" onclick="filterCategory('ssc', this)">📝 SSC</button>
+      <button class="filter-tab" onclick="filterCategory('defence', this)">⚔️ Defence</button>
+      <button class="filter-tab" onclick="filterCategory('education', this)">🎓 Education</button>
+    </div>
+
+    <div class="exams-grid" id="examsGrid"></div>
+
+    <!-- QUICK LINKS -->
+    <div class="section-title"><span>🔗</span> Official Government Websites</div>
+    <div class="quick-links-grid" id="quickLinksHome"></div>
+
+    <!-- TIPS PREVIEW -->
+    <div class="section-title"><span>💡</span> Smart Preparation Tips</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">📱</div>
+        <h4>Stay Updated Daily</h4>
+        <p>Check official websites every day or enable notifications. New notifications are released without warning!</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📂</div>
+        <h4>Keep Documents Ready</h4>
+        <p>Always have Aadhaar, photos (10th pass, 12th pass), caste certificate, and income certificate ready in PDF.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎯</div>
+        <h4>Read the Syllabus Fully</h4>
+        <p>Before starting preparation, read the full syllabus and exam pattern. Don't waste time on wrong topics!</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧪</div>
+        <h4>Practice Mock Tests</h4>
+        <p>Solve at least 5 mock tests before any exam. Time management is the biggest key to success in government exams.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ALL Exams SECTION -->
+<div id="sec-exams" class="section">
+  <main>
+    <div class="section-title"><span>📋</span> All Government Exams 2026</div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterCategory('all', this)">All</button>
+      <button class="filter-tab" onclick="filterCategory('banking', this)">Banking</button>
+      <button class="filter-tab" onclick="filterCategory('railway', this)">Railway</button>
+      <button class="filter-tab" onclick="filterCategory('upsc', this)">UPSC</button>
+      <button class="filter-tab" onclick="filterCategory('ssc', this)">SSC</button>
+      <button class="filter-tab" onclick="filterCategory('defence', this)">Defence</button>
+      <button class="filter-tab" onclick="filterCategory('education', this)">Education</button>
+    </div>
+    <div class="exams-grid" id="examsGrid2"></div>
+  </main>
+</div>
+
+<!-- KEY DATES SECTION -->
+<div id="sec-dates" class="section">
+  <main>
+    <div class="section-title"><span>📅</span> Important Dates & Deadlines</div>
+    <div class="dates-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Name</th>
+            <th>Application Deadline</th>
+            <th>Exam Date</th>
+            <th>Result</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="datesTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- GOV LINKS SECTION -->
+<div id="sec-govlinks" class="section">
+  <main>
+    <div class="section-title"><span>🏛️</span> Official Government Websites</div>
+    <p style="color:var(--muted); margin-bottom:24px; font-size:14px;">All links go directly to official .gov.in websites. Always apply through official sites only!</p>
+    <div class="quick-links-grid" id="allGovLinks"></div>
+  </main>
+</div>
+
+<!-- RESULTS SECTION -->
+<div id="sec-results" class="section">
+  <main>
+    <div class="section-title"><span>🏆</span> Recent Results</div>
+    <div class="dates-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Name</th>
+            <th>Result Date</th>
+            <th>Candidates Selected</th>
+            <th>Official Link</th>
+          </tr>
+        </thead>
+        <tbody id="resultsTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- TIPS SECTION -->
+<div id="sec-tips" class="section">
+  <main>
+    <div class="section-title"><span>💡</span> Complete Preparation Guide</div>
+    <div class="tips-grid" id="allTips"></div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>🇮🇳 SarkariExam Guide — Built for every Indian aspirant, from villages to cities</p>
+  <p style="margin-top:8px;">Disclaimer: This is an informational portal. Always verify dates at <a href="https://india.gov.in" target="_blank">india.gov.in</a></p>
+</footer>
+
+<!-- AI CHATBOT -->
+<button class="chatbot-toggle" onclick="toggleChat()" id="chatToggle">
+  🤖
+  <span class="chat-badge">1</span>
+</button>
+
+<div class="chatbot-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-header-info">
+      <h3>Exam AI Helper</h3>
+      <p>Ask me anything about exams!</p>
+    </div>
+    <div class="online-dot"></div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-quick-btns">
+    <button class="qbtn" onclick="askQuick('What are upcoming banking exams?')">🏦 Banking Exams</button>
+    <button class="qbtn" onclick="askQuick('How to apply for UPSC?')">🎖️ UPSC Help</button>
+    <button class="qbtn" onclick="askQuick('SSC CGL 2026 eligibility?')">📝 SSC Info</button>
+    <button class="qbtn" onclick="askQuick('What documents do I need?')">📂 Documents</button>
+    <button class="qbtn" onclick="askQuick('Railway exam dates 2026?')">🚂 Railway</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">
+      👋 Namaste! I'm your <strong>Exam AI Helper</strong>! 😊<br><br>
+      I can help you with:<br>
+      ✅ Exam dates & schedules<br>
+      ✅ Eligibility criteria<br>
+      ✅ Application process<br>
+      ✅ Official website links<br>
+      ✅ Preparation tips<br><br>
+      Ask me anything in simple language!
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendMsg()">
+    <button class="chat-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+window.exams = [
+  { id:1, name:"UPSC Civil Services 2026", org:"Union Public Service Commission", icon:"🎖️", iconBg:"#E8ECFA",
+    notification:"15 Jan 2026", lastDate:"4 Feb 2026", examDate:"25 May 2026", result:"Oct 2026",
+    tags:[{t:"IAS/IPS",c:"tag-navy"},{t:"All India",c:"tag-blue"},{t:"Graduates",c:"tag-green"}],
+    category:"upsc", status:"open", link:"https://upsc.gov.in", isNew:true },
+  { id:2, name:"IBPS PO 2026", org:"Institute of Banking Personnel Selection", icon:"🏦", iconBg:"#E3F2FD",
+    notification:"1 Jul 2026", lastDate:"22 Jul 2026", examDate:"Oct–Nov 2026", result:"Jan 2026",
+    tags:[{t:"Bank PO",c:"tag-blue"},{t:"Graduates",c:"tag-green"},{t:"19–35 Yrs",c:"tag-orange"}],
+    category:"banking", status:"soon", link:"https://ibps.in", isNew:false },
+  { id:3, name:"SSC CGL 2026", org:"Staff Selection Commission", icon:"📝", iconBg:"#FFF0E5",
+    notification:"9 Jun 2026", lastDate:"4 Jul 2026", examDate:"Tier I: Sept 2026", result:"Dec 2026",
+    tags:[{t:"Group B/C",c:"tag-navy"},{t:"Graduates",c:"tag-green"},{t:"18–32 Yrs",c:"tag-orange"}],
+    category:"ssc", status:"open", link:"https://ssc.gov.in", isNew:true },
+  { id:4, name:"RRB NTPC 2026", org:"Railway Recruitment Board", icon:"🚂", iconBg:"#E6F4E4",
+    notification:"Jan 2026", lastDate:"Feb 2026", examDate:"Jun–Jul 2026", result:"Sep 2026",
+    tags:[{t:"Non-Technical",c:"tag-blue"},{t:"12th Pass",c:"tag-green"},{t:"18–33 Yrs",c:"tag-orange"}],
+    category:"railway", status:"admit", link:"https://indianrailways.gov.in", isNew:false },
+  { id:5, name:"NDA 2026 (2)", org:"Union Public Service Commission", icon:"⚔️", iconBg:"#FCE8E6",
+    notification:"Apr 2026", lastDate:"May 2026", examDate:"7 Sept 2026", result:"Dec 2026",
+    tags:[{t:"Army/Navy/AF",c:"tag-navy"},{t:"10+2",c:"tag-green"},{t:"16.5–19.5 Yrs",c:"tag-blue"}],
+    category:"defence", status:"open", link:"https://upsc.gov.in", isNew:true },
+  { id:6, name:"SBI Clerk 2026", org:"State Bank of India", icon:"💰", iconBg:"#E3F2FD",
+    notification:"Mar 2026", lastDate:"Apr 2026", examDate:"Jul 2026", result:"Sep 2026",
+    tags:[{t:"Junior Assoc.",c:"tag-blue"},{t:"Graduates",c:"tag-green"},{t:"20–28 Yrs",c:"tag-orange"}],
+    category:"banking", status:"upcoming", link:"https://sbi.co.in/careers", isNew:false },
+  { id:7, name:"CUET UG 2026", org:"National Testing Agency", icon:"🎓", iconBg:"#F3E5F5",
+    notification:"Mar 2026", lastDate:"31 May 2026", examDate:"Jun 2026", result:"Jul 2026",
+    tags:[{t:"Admissions",c:"tag-blue"},{t:"12th Pass",c:"tag-green"},{t:"All India",c:"tag-navy"}],
+    category:"education", status:"open", link:"https://nta.ac.in", isNew:true },
+  { id:8, name:"SSC CHSL 2026", org:"Staff Selection Commission", icon:"📋", iconBg:"#FFF0E5",
+    notification:"May 2026", lastDate:"Jun 2026", examDate:"Aug 2026", result:"Oct 2026",
+    tags:[{t:"LDC/DEO",c:"tag-orange"},{t:"12th Pass",c:"tag-green"},{t:"18–27 Yrs",c:"tag-blue"}],
+    category:"ssc", status:"open", link:"https://ssc.gov.in", isNew:false },
+  { id:9, name:"IBPS Clerk 2026", org:"Institute of Banking Personnel Selection", icon:"🏧", iconBg:"#E3F2FD",
+    notification:"Aug 2026", lastDate:"Sep 2026", examDate:"Nov–Dec 2026", result:"Mar 2026",
+    tags:[{t:"Clerk",c:"tag-blue"},{t:"Graduates",c:"tag-green"},{t:"20–28 Yrs",c:"tag-orange"}],
+    category:"banking", status:"upcoming", link:"https://ibps.in", isNew:false },
+  { id:10, name:"CISF AC LDCE 2026", org:"UPSC", icon:"🛡️", iconBg:"#E8ECFA",
+    notification:"Feb 2026", lastDate:"Mar 2026", examDate:"Jul 2026", result:"Sep 2026",
+    tags:[{t:"CISF",c:"tag-navy"},{t:"Defence",c:"tag-blue"},{t:"Graduates",c:"tag-green"}],
+    category:"defence", status:"upcoming", link:"https://upsc.gov.in", isNew:false },
+  { id:11, name:"RRB Group D 2026", org:"Railway Recruitment Board", icon:"🔧", iconBg:"#E6F4E4",
+    notification:"Sep 2026", lastDate:"Oct 2026", examDate:"Jan 2026", result:"Apr 2026",
+    tags:[{t:"Group D",c:"tag-blue"},{t:"10th Pass",c:"tag-green"},{t:"18–33 Yrs",c:"tag-orange"}],
+    category:"railway", status:"upcoming", link:"https://indianrailways.gov.in", isNew:false },
+  { id:12, name:"CTET 2026", org:"CBSE / Ministry of Education", icon:"📚", iconBg:"#F3E5F5",
+    notification:"Jun 2026", lastDate:"Jul 2026", examDate:"Nov 2026", result:"Jan 2026",
+    tags:[{t:"Teacher Eligibility",c:"tag-blue"},{t:"B.Ed",c:"tag-green"},{t:"No Age Limit",c:"tag-orange"}],
+    category:"education", status:"upcoming", link:"https://ctet.nic.in", isNew:false },
+];
+
+const govLinks = [
+  { name:"UPSC", url:"https://upsc.gov.in", icon:"🎖️", iconBg:"#E8ECFA", desc:"Civil Services, NDA, CDS" },
+  { name:"SSC", url:"https://ssc.gov.in", icon:"📝", iconBg:"#FFF0E5", desc:"CGL, CHSL, CPO window.exams" },
+  { name:"IBPS", url:"https://ibps.in", icon:"🏦", iconBg:"#E3F2FD", desc:"Bank PO, Clerk, SO" },
+  { name:"Indian Railways", url:"https://indianrailways.gov.in", icon:"🚂", iconBg:"#E6F4E4", desc:"RRB NTPC, Group D" },
+  { name:"SBI Careers", url:"https://sbi.co.in/careers", icon:"💰", iconBg:"#E3F2FD", desc:"SBI PO, Clerk, SO" },
+  { name:"NTA (CUET/JEE)", url:"https://nta.ac.in", icon:"🎓", iconBg:"#F3E5F5", desc:"CUET, JEE, NEET, UGC" },
+  { name:"India.gov.in", url:"https://india.gov.in", icon:"🇮🇳", iconBg:"#FFF0E5", desc:"National Portal India" },
+  { name:"CTET", url:"https://ctet.nic.in", icon:"📚", iconBg:"#F3E5F5", desc:"Teacher Eligibility Test" },
+  { name:"MHA (Police)", url:"https://mha.gov.in", icon:"👮", iconBg:"#FCE8E6", desc:"Police, Paramilitary" },
+  { name:"DRDO", url:"https://drdo.gov.in", icon:"🚀", iconBg:"#E8ECFA", desc:"Defence Research Jobs" },
+  { name:"DigiLocker", url:"https://digilocker.gov.in", icon:"📂", iconBg:"#E6F4E4", desc:"Store All Documents" },
+  { name:"Sarkari Result", url:"https://sarkariresult.com", icon:"🏆", iconBg:"#FFF0E5", desc:"Latest Results Portal" },
+];
+
+const results = [
+  { exam:"UPSC IAS 2024 Final", date:"Apr 2026", selected:"1016 Candidates", link:"https://upsc.gov.in" },
+  { exam:"SSC CGL 2024 Tier II", date:"Mar 2026", selected:"17,727 Candidates", link:"https://ssc.gov.in" },
+  { exam:"IBPS RRB PO 2024", date:"Jan 2026", selected:"12,000+ Candidates", link:"https://ibps.in" },
+  { exam:"RRB NTPC CBT-1 2024", date:"Feb 2026", selected:"35,281 Candidates", link:"https://indianrailways.gov.in" },
+  { exam:"SBI PO 2024 Final", date:"Dec 2024", selected:"2,000 Candidates", link:"https://sbi.co.in" },
+  { exam:"NDA 2024 (2) Final", date:"Mar 2026", selected:"450 Candidates", link:"https://upsc.gov.in" },
+];
+
+const tips = [
+  { icon:"📱", title:"Check Official Sites Daily", text:"New notifications drop without warning. Bookmark upsc.gov.in, ssc.gov.in, ibps.in and check every morning." },
+  { icon:"📂", title:"Keep Documents Ready", text:"Always have Aadhaar, 10th/12th marksheet, caste certificate, income certificate, and passport-size photos in PDF." },
+  { icon:"🎯", title:"Read Syllabus Carefully", text:"Before starting, read the full syllabus and exam pattern. Focus only on what's in the syllabus." },
+  { icon:"🧪", title:"Practice Mock Tests", text:"Solve at least 5–10 mock tests before any exam. Time management is the #1 key to success." },
+  { icon:"📖", title:"Follow Standard Books", text:"For GK: Lucent's, For Math: R.S. Aggarwal, For Reasoning: R.S. Aggarwal. Avoid too many books!" },
+  { icon:"⏰", title:"Make a Study Schedule", text:"Study 6–8 hours daily. Give 2 hours to current affairs, 2 hours to maths/reasoning, 2 hours to GK/English." },
+  { icon:"📰", title:"Read Newspaper Daily", text:"Read 'The Hindu' or 'Dainik Jagran' daily for current affairs. Note important points in a diary." },
+  { icon:"💰", title:"Use Free Resources", text:"YouTube channels like Unacademy, Adda247 have free content. Don't spend money until you need paid coaching." },
+  { icon:"🧘", title:"Take Care of Health", text:"Sleep 7–8 hours. Exercise 30 mins daily. A healthy body = sharp memory. Don't skip meals during exam season." },
+  { icon:"👨‍👩‍👧", title:"Tell Your Family", text:"Share your exam schedule with family so they can support you and remind you of important dates." },
+  { icon:"🏦", title:"Apply to Multiple window.exams", text:"Don't put all hope in one exam. Apply for SSC + Banking + Railway simultaneously for better chances." },
+  { icon:"✅", title:"Verify Before Submitting", text:"Always double-check your application form before final submission. Wrong details = rejection!" },
+];
+
+let currentCategory = 'all';
+function addNewExam(examData) {
+  window.exams.unshift(examData);
+
+  renderExams('examsGrid');
+  renderExams('examsGrid2');
+  renderDatesTable();
+}
+function renderExams(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  // Show filtered window.exams
+  let filtered = currentCategory === 'all'
+    ? [...window.exams]
+    : window.exams.filter(e => e.category === currentCategory);
+
+  // New window.exams first
+  filtered.sort((a, b) => {
+    return (b.isNew === true) - (a.isNew === true);
+  });
+
+  container.innerHTML = filtered.map(e => `
+    <div class="exam-card" style="position:relative;">
+
+      ${e.isNew ? '<span class="badge-new">NEW</span>' : ''}
+
+      <div class="exam-card-header">
+        <div class="exam-icon" style="background:${e.iconBg}">
+          ${e.icon}
+        </div>
+
+        <div class="exam-info">
+          <h3>${e.name}</h3>
+          <p class="org">${e.org}</p>
+        </div>
+      </div>
+
+      <div class="exam-card-body">
+
+        <div class="exam-dates">
+          <div class="date-row">
+            <span class="date-label">📣 Notification</span>
+            <span class="date-value">${e.notification}</span>
+          </div>
+
+          <div class="date-row">
+            <span class="date-label">⏰ Last Date</span>
+            <span class="date-value urgent">${e.lastDate}</span>
+          </div>
+
+          <div class="date-row">
+            <span class="date-label">📝 Exam Date</span>
+            <span class="date-value soon">${e.examDate}</span>
+          </div>
+
+          <div class="date-row">
+            <span class="date-label">🏆 Result</span>
+            <span class="date-value">${e.result}</span>
+          </div>
+        </div>
+
+        <div class="exam-tags">
+          ${e.tags.map(t => `
+            <span class="tag ${t.c}">${t.t}</span>
+          `).join('')}
+        </div>
+
+      </div>
+
+      <div class="exam-footer">
+
+        <a href="${e.link}" target="_blank" class="btn-apply">
+          📲 Apply / Visit Official Site
+        </a>
+
+        <button class="btn-info" onclick="askAboutExam('${e.name}')">
+          🤖 Ask AI
+        </button>
+
+      </div>
+
+    </div>
+  `).join('');
+}
+
+function renderQuickLinks(containerId, count) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const items = count ? govLinks.slice(0, count) : govLinks;
+  container.innerHTML = items.map(l => `
+    <a href="${l.url}" target="_blank" class="quick-link-card">
+      <div class="ql-icon" style="background:${l.iconBg}">${l.icon}</div>
+      <h4>${l.name}</h4>
+      <p>${l.desc}</p>
+    </a>
+  `).join('');
+}
+
+function renderDatesTable() {
+  const tbody = document.getElementById('datesTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = window.exams.map(e => {
+    const statusMap = { open:'status-open', soon:'status-soon', upcoming:'status-upcoming', admit:'status-admit' };
+    const statusLabel = { open:'🟢 Open Now', soon:'🟡 Opening Soon', upcoming:'🔵 Upcoming', admit:'🟣 Admit Card Out' };
+    return `<tr>
+      <td><strong>${e.icon} ${e.name}</strong><br><small style="color:var(--muted)">${e.org}</small></td>
+      <td>${e.lastDate}</td>
+      <td>${e.examDate}</td>
+      <td>${e.result}</td>
+      <td><span class="status-pill ${statusMap[e.status]}">${statusLabel[e.status]}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderResultsTable() {
+  const tbody = document.getElementById('resultsTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = results.map(r => `
+    <tr>
+      <td><strong>${r.exam}</strong></td>
+      <td>${r.date}</td>
+      <td>${r.selected}</td>
+      <td><a href="${r.link}" target="_blank" style="color:var(--sky); font-weight:600;">View Result →</a></td>
+    </tr>
+  `).join('');
+}
+
+function renderAllTips() {
+  const container = document.getElementById('allTips');
+  if (!container) return;
+  container.innerHTML = tips.map(t => `
+    <div class="tip-card">
+      <div class="tip-icon">${t.icon}</div>
+      <h4>${t.title}</h4>
+      <p>${t.text}</p>
+    </div>
+  `).join('');
+}
+
+function filterCategory(cat, el) {
+
+  currentCategory = cat;
+
+  document.querySelectorAll('.filter-tab')
+    .forEach(b => b.classList.remove('active'));
+
+  if (el) {
+    el.classList.add('active');
+  }
+
+  renderExams('examsGrid');
+  renderExams('examsGrid2');
+}
+function filterExams(query) {
+  const q = query.toLowerCase();
+  const filtered = window.exams.filter(e =>
+    e.name.toLowerCase().includes(q) ||
+    e.org.toLowerCase().includes(q) ||
+    e.category.toLowerCase().includes(q)
+  );
+  const container = document.getElementById('examsGrid');
+  if (!container) return;
+  if (!q) { renderExams('examsGrid'); return; }
+  container.innerHTML = filtered.map(e => `
+    <div class="exam-card" style="position:relative;">
+      <div class="exam-card-header">
+        <div class="exam-icon" style="background:${e.iconBg}">${e.icon}</div>
+        <div class="exam-info"><h3>${e.name}</h3><p class="org">${e.org}</p></div>
+      </div>
+      <div class="exam-card-body">
+        <div class="exam-dates">
+          <div class="date-row"><span class="date-label">⏰ Last Date</span><span class="date-value urgent">${e.lastDate}</span></div>
+          <div class="date-row"><span class="date-label">📝 Exam Date</span><span class="date-value soon">${e.examDate}</span></div>
+        </div>
+        <div class="exam-tags">${e.tags.map(t => `<span class="tag ${t.c}">${t.t}</span>`).join('')}</div>
+      </div>
+      <div class="exam-footer">
+        <a href="${e.link}" target="_blank" class="btn-apply">📲 Apply Official Site</a>
+        <button class="btn-info" onclick="askAboutExam('${e.name}')">🤖 Ask AI</button>
+      </div>
+    </div>
+  `).join('') || '<p style="color:var(--muted); padding:20px;">No window.exams found. Try another search!</p>';
+}
+
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (id === 'exams') { renderExams('examsGrid2'); }
+  if (id === 'dates') { renderDatesTable(); }
+  if (id === 'govlinks') { renderQuickLinks('allGovLinks'); }
+  if (id === 'results') { renderResultsTable(); }
+  if (id === 'tips') { renderAllTips(); }
+  window.scrollTo(0, 0);
+}
+addNewExam({
+  id: 14,
+  name: "Air Force AFCAT 2026",
+  org: "Indian Air Force",
+  icon: "✈️",
+  iconBg: "#E8ECFA",
+  notification: "20 Jul 2026",
+  lastDate: "15 Aug 2026",
+  examDate: "Oct 2026",
+  result: "Dec 2026",
+
+  tags: [
+    { t: "Air Force", c: "tag-blue" },
+    { t: "Graduates", c: "tag-green" }
+  ],
+
+  category: "defence",
+  status: "open",
+  link: "https://afcat.cdac.in",
+  isNew: true
+});
+// AI CHATBOT
+let chatOpen = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+  document.querySelector('.chat-badge').style.display = chatOpen ? 'none' : 'flex';
+  if (chatOpen) document.getElementById('chatInput').focus();
+}
+
+function openChat() { if (!chatOpen) toggleChat(); }
+
+function askAboutExam(name) {
+  openChat();
+  setTimeout(() => {
+    document.getElementById('chatInput').value = 'Tell me about ' + name;
+    sendMsg();
+  }, 300);
+}
+
+function askQuick(q) {
+  document.getElementById('chatInput').value = q;
+  sendMsg();
+}
+
+function addMsg(text, isBot) {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + (isBot ? 'bot' : 'user');
+  div.innerHTML = text;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function showTyping() {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'typing-indicator';
+  div.id = 'typingIndicator';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+async function sendMsg() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addMsg(text, false);
+  showTyping();
+
+  // Build system prompt with exam data
+  const examData = window.exams.map(e =>
+    `${e.name} (${e.org}): Category=${e.category}, Last Date=${e.lastDate}, Exam=${e.examDate}, Status=${e.status}, Link=${e.link}`
+  ).join('\n');
+
+  const systemPrompt = `You are a friendly and helpful Indian government exam assistant named "Exam AI Helper" on the SarkariExam Guide website. You help students and job seekers — from kids to older people — understand government window.exams in India.
+
+Always respond in simple, friendly Hindi-English (Hinglish) or pure English based on the user's question. Be warm, encouraging, and easy to understand.
+
+Current exam data (2026):
+${examData}
+
+Official websites:
+- UPSC: https://upsc.gov.in
+- SSC: https://ssc.gov.in
+- IBPS: https://ibps.in
+- Indian Railways: https://indianrailways.gov.in
+- SBI: https://sbi.co.in/careers
+- NTA: https://nta.ac.in
+- CTET: https://ctet.nic.in
+- DigiLocker: https://digilocker.gov.in
+
+Rules:
+1. Always mention official .gov.in website links when relevant
+2. Be encouraging — many users are first-time aspirants
+3. Keep answers short and clear
+4. If someone asks about eligibility, explain age limit, education clearly
+5. Always end with a positive, motivating note
+6. If unsure about very specific dates, say "Please check the official website for the latest dates"`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20260514",
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: "user", content: text }]
+      })
+    });
+    const data = await response.json();
+    removeTyping();
+    const reply = data.content && data.content[0] ? data.content[0].text : "Sorry, I couldn't get a response. Please try again!";
+    // Convert URLs to links
+    const linked = reply.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank">$1</a>');
+    addMsg(linked, true);
+  } catch (e) {
+    removeTyping();
+    addMsg("Sorry, there was a connection error. Please check your internet and try again! 🙏", true);
+  }
+}
+
+// INIT
+renderExams('examsGrid');
+renderExams('examsGrid2');
+renderDatesTable();
+renderQuickLinks('quickLinksHome', 8);
+
+</script>
+<script type="module">
+    import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyA57YzuV_1d2NyXYxT52kS76_DoiVtdWb8",
+    authDomain: "govt-exam-guide.firebaseapp.com",
+    projectId: "govt-exam-guide",
+    storageBucket: "govt-exam-guide.firebasestorage.app",
+    messagingSenderId: "184524438566",
+    appId: "1:184524438566:web:4b94c032c6bb5617a63ae7",
+    measurementId: "G-LDC390DECW"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const db = getFirestore(app);
+
+async function loadExams() {
+
+  const querySnapshot = await getDocs(collection(db, "exams"));
+
+  window.exams.length = 0;
+
+  querySnapshot.forEach((doc) => {
+
+    window.exams.push(doc.data());
+
+  });
+
+  renderExams('examsGrid');
+  renderExams('examsGrid2');
+  renderDatesTable();
+
+}
+
+loadExams();
+</script>
+</body>
+</html>
